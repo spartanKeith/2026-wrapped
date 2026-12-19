@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 Spartan BTY Wrapped</title>
-<meta name="claude:search" content="A year-in-review story for a faith-centered company team, told one bold full-color screen at a time like a music app's year-end wrapped. Editorial poster look in petrol, oxblood, ember and sand with huge condensed type, italic serif accents, film grain, scrolling tickers, a spinning badge and photo card packs that open and reveal cards one at a time. Viewers scroll down through the year's word, top gatherings, platforms, books, preachers and a Christ-centered closing, and can share their favorite event and a book they finished.">
+<meta name="claude:search" content="A year-in-review story for a faith-centered company team, told one bold full-color screen at a time like a music app's year-end wrapped. Editorial poster look in petrol, oxblood, ember and sand with huge condensed type, italic serif accents, film grain, scrolling tickers, a spinning badge and photo card packs that open and reveal cards one at a time. Viewers scroll down through the year's word, top gatherings, platforms, giving and portal figures, books, preachers and a Christ-centered closing,.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ button,input,select,textarea{font:inherit}
 .mq{position:absolute;left:-5%;right:-5%;white-space:nowrap;overflow:hidden;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(28px,6vw,52px);line-height:1;padding:10px 0;background:var(--mb);color:var(--mc)}
 .mq span{display:inline-block;animation:mq 22s linear infinite;padding-right:.4em}
 .mq.r span{animation-direction:reverse}
-#nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-bottom,0px));z-index:6;pointer-events:none}
+#nav{display:none!important;position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-bottom,0px));z-index:6;pointer-events:none}
 #nav button{pointer-events:auto;min-width:52px;height:50px;border-radius:99px;border:1.5px solid var(--fgc,#fff);background:transparent;color:var(--fgc,#fff);font-weight:700;padding:0 20px;cursor:pointer;transition:background .2s,color .2s}
 #nav button:hover{background:var(--fgc,#fff);color:var(--bgc,#000)}
 #nav button:focus-visible,.s :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -69,9 +69,6 @@ button,input,select,textarea{font:inherit}
 
 <!-- Intro -->
 <style>
-.badge{position:absolute;right:max(16px,5vw);bottom:110px;width:clamp(110px,22vw,160px);z-index:1;color:var(--fg)}
-.badge svg{width:100%;height:auto;animation:spin 18s linear infinite;display:block}
-.badge b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(30px,6vw,44px)}
 .logo{display:block;width:clamp(200px,48vw,340px);height:auto;margin:0 0 22px}
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;background:var(--fg);color:var(--bg);padding:13px 22px;border-radius:99px}
 </style>
@@ -85,7 +82,6 @@ button,input,select,textarea{font:inherit}
 <p>Let's dive into our year with Jesus.</p>
 <span class="cta">Scroll down to begin ↓</span>
 </div>
-<div class="badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text font-family="Inter Tight" font-weight="700" font-size="15" letter-spacing="2.2" fill="currentColor"><textPath href="#c">YEAR WITH JESUS ✶ YEAR WITH JESUS ✶ YEAR WITH JESUS ✶</textPath></text></svg><b>'26</b></div>
 </section>
 
 <!-- Section 1 -->
@@ -183,29 +179,20 @@ button,input,select,textarea{font:inherit}
 .redo button{min-height:46px;border:0;border-radius:99px;text-decoration:underline;text-underline-offset:4px;background:transparent;color:inherit;font-weight:700;padding:0 20px;cursor:pointer}
 @keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
 .note{font-size:13px;opacity:.75;margin-top:14px}
-.mz{position:relative;margin:16px auto 0;touch-action:pan-y;width:min(100%,62dvh)}
-.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,12px)}
-.mc{aspect-ratio:4/5;border-radius:clamp(8px,1.6vw,14px);padding:clamp(6px,1.4vw,10px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:radial-gradient(120% 90% at var(--px) 15%,var(--a) 0,var(--b) 80%);overflow:hidden}
-.mc span{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(13px,2.8vw,20px);line-height:1}
-.mc small{font-size:clamp(9px,1.6vw,11px);opacity:.75;margin-top:2px}
-.lens{position:absolute;left:0;top:0;width:var(--d);height:var(--d);touch-action:none;cursor:grab;z-index:2;--d:clamp(104px,24vw,150px)}
-.lens:active{cursor:grabbing}
-.glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:7px solid #d9a441;box-shadow:0 0 0 2px #6b4a12 inset,0 0 0 2px #6b4a12,0 14px 30px rgba(0,0,0,.35);background:var(--of)}
-.glass::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55) 0,rgba(255,255,255,.08) 22%,transparent 45%);pointer-events:none}
-.zv{position:absolute;left:0;top:0;transform-origin:0 0}
-.hd{position:absolute;width:16px;height:calc(var(--d)*.62);left:calc(50% - 8px);top:50%;z-index:-1;transform-origin:50% 0;transform:rotate(-45deg) translateY(calc(var(--d)/2 - 6px));border-radius:8px;background:linear-gradient(90deg,#3a2414,#6b1e23 45%,#3a2414);box-shadow:0 8px 16px rgba(0,0,0,.3)}
-.hd::before{content:"";position:absolute;left:-3px;right:-3px;top:0;height:14px;border-radius:4px;background:#d9a441}
-.lens:focus-visible .glass{outline:3px solid var(--ink);outline-offset:3px}
-.mc{aspect-ratio:1}
 .pks .hm{font-size:clamp(22px,4.2vw,32px);line-height:1.05}
 .pks .lead{font-size:16px}
+.s.mon{padding:clamp(18px,3.5dvh,36px) max(12px,2.5vw)}
+.mon .in{max-width:none;margin:0;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.mon .hm{margin:0 0 .2em;max-width:900px}
+.cv{position:relative;flex:0 1 auto;height:min(82dvh,900px);min-height:280px;margin:14px calc(-1*max(12px,2.5vw)) 0;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cv:active{cursor:grabbing}
+.cvc{position:absolute;left:50%;top:50%;border-radius:6px;background:#222 center/cover no-repeat;backface-visibility:hidden;will-change:transform}
 </style>
-<section class="s pks" style="--bg:var(--of);--fg:var(--ink);--gl:#d9a441">
+<section class="s pks mon" style="--bg:var(--ink);--fg:var(--of);--gl:#d9a441">
 <div class="fx"><div class="glow a"></div></div>
 <div class="in">
 <h2 class="d hm">Now let's look back at everything God has given us <span class="sr">through Jesus Christ</span> this year.</h2>
-<div class="mz" id="mz"><div class="mg" id="montage"></div><div class="lens" id="lens" tabindex="0" role="slider" aria-label="Magnifying glass. Drag it, or use the arrow keys, to zoom into the photos."><div class="glass"><div class="zv" id="zv"></div></div><i class="hd" aria-hidden="true"></i></div></div>
-<p class="note">Drag the magnifying glass over the photos to zoom in. Photo spots: send the real photos and they go here.</p>
+<div class="cv" id="cv" aria-label="Photos from our year" role="img"></div>
 </div>
 </section>
 
@@ -213,6 +200,8 @@ button,input,select,textarea{font:inherit}
 <style>
 .top{list-style:none;padding:0;margin:18px 0 0;border-top:1.5px solid currentColor}
 .top li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;padding:12px 0;border-bottom:1.5px solid currentColor;font-weight:700;font-size:clamp(17px,3.4vw,22px);line-height:1.2}
+#plats li{grid-template-columns:auto minmax(0,1fr) auto}
+#plats .ct{font-style:normal;font-weight:500;font-size:clamp(13px,2.4vw,15px);opacity:.75;text-align:right;white-space:nowrap}
 .top li>span,.ev .row>span{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,8vw,60px);line-height:1;width:1.1em;text-align:center;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
 
 .ev li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:0}
@@ -243,34 +232,6 @@ button,input,select,textarea{font:inherit}
 </div>
 </section>
 
-<!-- Form: favorite gathering -->
-<style>
-.form{display:grid;gap:12px;margin-top:16px}
-.form label{font-weight:700;font-size:15px;display:grid;gap:6px}
-.form select,.form input,.form textarea{font-size:16px;padding:12px 16px;border-radius:16px;border:1.5px solid currentColor;background:rgba(255,255,255,.55);color:var(--ink);min-height:50px;width:100%}
-.form textarea{min-height:70px;resize:vertical}
-.go{min-height:50px;border:0;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:700;cursor:pointer;padding:0 26px;justify-self:start}
-.msg{font-weight:700;font-size:15px;min-height:1.5em;margin:0}
-.wall{display:grid;gap:8px;margin-top:18px}
-.wall div{border:1.5px solid currentColor;border-radius:16px;padding:12px 16px;font-size:15px}
-.wall b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:21px;line-height:1.15}
-.wall small{opacity:.7}
-</style>
-<section class="s" style="--bg:var(--bu);--fg:var(--co);--gl:#e8b4a8">
-<div class="fx"><div class="glow a"></div></div>
-<div class="in">
-<h2 class="d hm">What was your favorite gathering this year, <span class="sr">and why?</span></h2>
-<form class="form" id="favForm">
-<label>Event<select id="favEvent" required></select></label>
-<label>What made it special for you?<textarea id="favWhy" required maxlength="400"></textarea></label>
-<label>Your name (optional)<input id="favName" maxlength="60" autocomplete="name"></label>
-<button class="go" type="submit">Share it →</button>
-<p class="msg" id="favMsg" role="status"></p>
-</form>
-<div class="wall" id="favWall"></div>
-</div>
-</section>
-
 <!-- Section 6 -->
 <section class="s" style="--bg:var(--co);--fg:var(--bu);--gl:#e4572e">
 <div class="fx"><div class="glow b"></div></div>
@@ -281,6 +242,29 @@ button,input,select,textarea{font:inherit}
 </div>
 </section>
 
+<!-- Provision in numbers -->
+<style>
+.nums{list-style:none;padding:0;margin:18px 0 0;border-top:1.5px solid currentColor}
+.nums li{padding:12px 0;border-bottom:1.5px solid currentColor}
+.nums b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:min(clamp(38px,9vw,72px),8.5dvh);line-height:1;overflow-wrap:anywhere}
+.nums b i{font-family:"Inter Tight",system-ui,sans-serif;font-style:normal;font-weight:800;font-size:.6em;margin-right:.08em;vertical-align:.25em}
+.nums span{display:block;font-weight:700;font-size:clamp(16px,3vw,19px);margin-top:4px}
+.nums small{display:block;font-size:14px;opacity:.8;margin-top:2px}
+.asof{font-size:13px;opacity:.75;margin-top:12px;max-width:none}
+</style>
+<section class="s" style="--bg:var(--bu);--fg:var(--co);--gl:#e4572e">
+<div class="fx"><div class="glow a"></div></div>
+<div class="in">
+<h2 class="d hm">His provision, <span class="sr">in numbers</span></h2>
+<ul class="nums st">
+<li><b><i>₱</i>196,520.68</b><span>in tithes, given back to God</span></li>
+<li><b><i>₱</i>37,090.39</b><span>raised by employees for the Mindanao Donation Drive</span></li>
+<li><b><i>₱</i>520,821.05</b><span>invested in Bible Study</span><small>including ₱16,579.00 for Bibles</small></li>
+</ul>
+<p class="asof">January to mid-December 2026. Final December figures to follow.</p>
+</div>
+</section>
+
 <!-- Section 7 -->
 <section class="s" style="--bg:var(--of);--fg:var(--ink);--gl:#e8b4a8">
 <div class="fx"><div class="glow a"></div></div>
@@ -288,6 +272,62 @@ button,input,select,textarea{font:inherit}
 <h2 class="d hm">And He provided through <span class="sr">these channels</span></h2>
 <ol class="top st" id="plats"></ol>
 <h3 class="d" style="font-size:clamp(30px,6vw,48px);margin-top:24px;color:var(--em)">Every order was <span class="sr">an answered prayer.</span></h3>
+</div>
+</section>
+
+<!-- Portal in numbers -->
+<style>
+.cols{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,1vw,8px);align-items:end;height:min(260px,30dvh)}
+.cols li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.cols em{font-style:normal;font-weight:700;font-size:clamp(9px,1.7vw,12px);white-space:nowrap}
+.cols .cb{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.cols .cb i{display:block;width:100%;height:calc(var(--h)*.85);border-radius:6px 6px 2px 2px;background:var(--co)}
+.cols li.qa .cb i{background:var(--em)}
+.cols span{font-size:clamp(10px,1.9vw,13px);font-weight:700}
+.s.seen .cols .cb i{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.s.seen .cols li:nth-child(n) .cb i{animation-delay:calc(var(--d,0)*1s)}
+@keyframes rise{from{height:0}}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;font-weight:700}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<section class="s" style="--bg:var(--of);--fg:var(--ink);--gl:#e8b4a8">
+<div class="fx"><div class="glow b"></div></div>
+<div class="in">
+<h2 class="d hm">Portal deliveries, <span class="sr">month by month</span></h2>
+<p class="big" style="font-family:Anton,Impact,sans-serif;font-size:min(clamp(56px,14vw,120px),12dvh);line-height:1;margin:0;max-width:none;color:var(--co)">19,907</p>
+<p class="lead" style="margin-top:6px">units delivered through the portal, with the Philippines leading at 8,875</p>
+<ul class="cols" aria-label="Delivered units per month, January to December 2026"><li><div class="cb"><em>1,944</em><i style="--h:73.0%"></i></div><span>Jan</span></li><li><div class="cb"><em>1,176</em><i style="--h:44.2%"></i></div><span>Feb</span></li><li><div class="cb"><em>2,159</em><i style="--h:81.1%"></i></div><span>Mar</span></li><li><div class="cb"><em>2,184</em><i style="--h:82.0%"></i></div><span>Apr</span></li><li><div class="cb"><em>1,622</em><i style="--h:60.9%"></i></div><span>May</span></li><li><div class="cb"><em>2,372</em><i style="--h:89.1%"></i></div><span>Jun</span></li><li><div class="cb"><em>2,662</em><i style="--h:100.0%"></i></div><span>Jul</span></li><li><div class="cb"><em>1,524</em><i style="--h:57.3%"></i></div><span>Aug</span></li><li class="qa"><div class="cb"><em>2,349</em><i style="--h:88.2%"></i></div><span>Sep</span></li><li><div class="cb"><em>732</em><i style="--h:27.5%"></i></div><span>Oct</span></li><li class="qa"><div class="cb"><em>943</em><i style="--h:35.4%"></i></div><span>Nov</span></li><li><div class="cb"><em>240</em><i style="--h:9.0%"></i></div><span>Dec</span></li></ul>
+<div class="key"><span style="--c:var(--co)">Philippines led</span><span style="--c:var(--em)">Qatar led</span></div>
+<p class="asof">January 1 to December 15, 2026. December is month-to-date.</p>
+</div>
+</section>
+
+<!-- TPP in numbers -->
+<style>
+.bars{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.bars li{display:grid;gap:6px}
+.bars .lb{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:clamp(16px,3vw,19px)}
+.bars .lb em{font-style:normal;font-weight:500;opacity:.85}
+.bars .tr{height:clamp(14px,2.4dvh,22px);border-radius:99px;background:rgba(234,223,205,.18);overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:99px;background:var(--bu);width:var(--w)}
+.s.seen .bars .tr i{animation:grow 1.2s cubic-bezier(.16,1,.3,1) .5s both}
+@keyframes grow{from{width:0}}
+.tpp-sub{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-weight:700;font-size:clamp(15px,2.8vw,18px)}
+.tpp-sub b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.5em;margin-right:6px}
+</style>
+<section class="s" style="--bg:var(--co);--fg:var(--bu);--gl:#e4572e">
+<div class="fx"><div class="glow a"></div></div>
+<div class="in">
+<h2 class="d hm">Third-party platforms, <span class="sr">in numbers</span></h2>
+<p class="big" style="font-family:Anton,Impact,sans-serif;font-size:min(clamp(56px,14vw,120px),13dvh);line-height:1;margin:0;max-width:none">78,049</p>
+<p class="lead" style="margin-top:6px">product units across Shopee, TikTok Shop and Lazada</p>
+<ul class="bars">
+<li><div class="lb"><span>Shopee</span><em>39,614 units · 51%</em></div><div class="tr"><i style="--w:50.76%"></i></div></li>
+<li><div class="lb"><span>TikTok Shop</span><em>35,255 units · 45%</em></div><div class="tr"><i style="--w:45.17%"></i></div></li>
+<li><div class="lb"><span>Lazada</span><em>3,180 units · 4%</em></div><div class="tr"><i style="--w:4.07%"></i></div></li>
+</ul>
+<div class="tpp-sub"><span><b>26,877</b>orders</span><span><b>67,563</b>product points</span></div>
+<p class="asof">January to December 16, 2026. December is partial.</p>
 </div>
 </section>
 
@@ -309,23 +349,8 @@ button,input,select,textarea{font:inherit}
 <ol class="top st">
 <li><span>1</span><i>The Purpose Driven Life</i></li>
 <li><span>2</span>The Book of Habakkuk</li>
+<li><span>3</span>The Book of Malachi</li>
 </ol>
-</div>
-</section>
-
-<section class="s" style="--bg:var(--bu);--fg:var(--co);--gl:#e4572e">
-<div class="fx"><div class="glow a"></div></div>
-<div class="in">
-<h2 class="d hm">Did you finish another book <span class="sr">this year?</span></h2>
-<p>Share it with us, whether it's a book of the Bible or not!</p>
-<form class="form" id="bookForm">
-<label>Book title<input id="bookTitle" required maxlength="120"></label>
-<label>What did it teach you?<textarea id="bookWhy" maxlength="400"></textarea></label>
-<label>Your name (optional)<input id="bookName" maxlength="60" autocomplete="name"></label>
-<button class="go" type="submit">Share it →</button>
-<p class="msg" id="bookMsg" role="status"></p>
-</form>
-<div class="wall" id="bookWall"></div>
 </div>
 </section>
 
@@ -388,13 +413,42 @@ button,input,select,textarea{font:inherit}
 </div>
 </section>
 
+<!-- Gallery -->
+<style>
+.gal{color:var(--of)}
+.gal .gbg{position:absolute;inset:0;background:var(--img) var(--pos,center)/cover no-repeat,radial-gradient(110% 80% at 75% 15%,var(--a) 0,var(--b) 78%)}
+.gal .gbg.sw{animation:gfade .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes gfade{from{opacity:0;transform:scale(1.05)}}
+.gal .fx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,15,.72) 0,rgba(15,15,15,.2) 80%),linear-gradient(0deg,rgba(15,15,15,.65) 0,transparent 55%)}
+.gk{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0}
+.gk::before{content:"";width:28px;height:1.5px;background:currentColor}
+.gt{font-size:min(clamp(54px,13vw,112px),14dvh);margin:12px 0 0}
+.gt .sr{display:block;font-size:.48em;color:#f0c27a;margin-top:.1em}
+.gcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px;margin:18px -4px 0;scrollbar-width:none}
+.gcards::-webkit-scrollbar{display:none}
+.gc{all:unset;box-sizing:border-box;flex:0 0 clamp(108px,26vw,150px);aspect-ratio:3/4;border-radius:12px;scroll-snap-align:start;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:10px;color:#fff;background:var(--img) var(--pos,center)/cover no-repeat,radial-gradient(110% 80% at 75% 15%,var(--a) 0,var(--b) 78%);opacity:.6;transition:opacity .25s,transform .25s,box-shadow .25s}
+.gc::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 60%)}
+.gc>*{position:relative}
+.gc small{font-size:11px;font-weight:700;opacity:.8}
+.gc b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(15px,3.2vw,19px);line-height:1}
+.gc[aria-pressed=true]{opacity:1;transform:translateY(-4px);box-shadow:0 0 0 2px #f0c27a}
+.gc:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<section class="s gal" id="gal" style="--bg:var(--ink);--fg:var(--of);--gl:#e4572e">
+<div class="fx"><div class="gbg" id="gbg"></div></div>
+<div class="in">
+<p class="gk">2026 Gallery</p>
+<h2 class="d gt"><span id="gt">Fellowship</span><span class="sr">in pictures</span></h2>
+<div class="gcards" id="gcards"></div></div>
+</section>
+
 <!-- Section 12: Closing -->
 <section class="s" style="--bg:var(--re);--fg:var(--of);--gl:#2f6f7a">
 <div class="fx"><div class="glow a"></div></div>
 <div class="in">
 <h2 class="d h">And that's a wrap <span class="sr">on 2026.</span></h2>
 <p class="lead">The campaigns, the orders, the new floors, the books, the sermons…</p>
-<h3 class="d hm out">They were never the center.</h3>
+<blockquote class="q"><p>“For by grace you have been saved through faith. And this is not your own doing; it is the gift of God, not a result of works, so that no one may boast.”</p><b>Ephesians 2:8-9 (ESV)</b></blockquote>
 </div>
 </section>
 
@@ -403,10 +457,10 @@ button,input,select,textarea{font:inherit}
 </style>
 <section class="s jw" style="--bg:var(--co);--fg:var(--bu);--gl:#e4572e">
 <div class="fx"><div class="glow a"></div><div class="glow b"></div>
-<div class="mq" style="top:14%;--mb:var(--re);--mc:var(--of)"><span>jesus was ✶ jesus was ✶ jesus was ✶ jesus was ✶ jesus was ✶ </span><span>jesus was ✶ jesus was ✶ jesus was ✶ jesus was ✶ jesus was ✶ </span></div>
-<div class="mq r" style="bottom:18%;--mb:var(--bu);--mc:var(--co)"><span>the center ✶ the center ✶ the center ✶ the center ✶ the center ✶ </span><span>the center ✶ the center ✶ the center ✶ the center ✶ the center ✶ </span></div></div>
+<div class="mq" style="top:14%;--mb:var(--re);--mc:var(--of)"><span>saved by grace ✶ saved by grace ✶ saved by grace ✶ saved by grace ✶ </span><span>saved by grace ✶ saved by grace ✶ saved by grace ✶ saved by grace ✶ </span></div>
+<div class="mq r" style="bottom:18%;--mb:var(--bu);--mc:var(--co)"><span>the gift of god ✶ the gift of god ✶ the gift of god ✶ the gift of god ✶ </span><span>the gift of god ✶ the gift of god ✶ the gift of god ✶ the gift of god ✶ </span></div></div>
 <div class="in" style="text-align:center">
-<h2 class="d zm" style="font-size:clamp(84px,22vw,190px);margin:0">Jesus <span class="sr">was.</span></h2>
+<h2 class="d zm" style="font-size:clamp(64px,17vw,160px);margin:0">By grace <span class="sr" style="display:block">through faith.</span></h2>
 </div>
 </section>
 
@@ -461,10 +515,14 @@ button,input,select,textarea{font:inherit}
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const events=["2026 Peniel Kick-off","Office Campaign","Our New Dwelling Place","Hope Family Fun Run (Sponsorship)","Back to the Essentials Campaign"];
-const plats=["Portal Orders","TikTok Orders","Shopee Orders","Lazada Orders","Website Orders"];
+const events=["2026 Peniel Kick-off","Mindanao Donation Drive","Our New Dwelling Place","Hope Family Fun Run (Sponsorship)","Back to the Essentials Campaign"];
+// [name, order count]: replace '—' with the real numbers, e.g. '12,345'
+const plats=[["Portal Orders","19,907"],["TikTok Orders","35,255"],["Shopee Orders","39,614"],["Lazada Orders","3,180"],["Website Orders","—"]];
 const tones=[["#e8b4a8","#6b1e23"],["#d9a441","#123c45"],["#e4572e","#6b1e23"],["#2f6f7a","#1a1a1a"],["#f0c27a","#e4572e"]];
-const art=(t,i)=>`<div class="art" style="--a:${tones[i%5][0]};--b:${tones[i%5][1]}"><small>2026 Wrapped</small><div><span>${t}</span><u>Photo spot</u></div></div>`;
+/* Photos for card spots, by card title; cards without one keep their colour and "Photo spot" label. */
+const artPics={"Dwelling Place":"place/dwelling-place.png"};
+const art=(t,i)=>{const p=artPics[t];
+  return `<div class="art" style="--a:${tones[i%5][0]};--b:${tones[i%5][1]}${p?`;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.65)),url('${p}') center/cover no-repeat`:''}"><small>2026 Wrapped</small><div><span>${t}</span>${p?'':'<u>Photo spot</u>'}</div></div>`;};
 function pack(el,name,items){
   const n=items.length;let i=0,flipped=false,busy=false;
   el.innerHTML=`<div class="pack"><div class="tp"><div class="sh"></div></div><div class="bd"><div class="sh"></div><small>Spartan BTY · 2026</small><strong>${name}</strong><em>Tap to open</em></div></div>
@@ -491,21 +549,33 @@ function pack(el,name,items){
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
 }
 {
-  const cats=["Campaigns","LBS","Fellowships","Missions"],mg=$('montage'),mz=$('mz'),lens=$('lens'),zv=$('zv'),Z=2.4;
-  let h='';for(let r=0;r<4;r++)cats.forEach((c,k)=>{const t=tones[(k+r)%5];h+=`<div class="mc" style="--a:${t[0]};--b:${t[1]};--px:${20+r*20}%"><span>${c}</span><small>Photo spot</small></div>`;});
-  mg.innerHTML=h;
-  let x=0,y=0;
-  function sync(){const R=lens.offsetWidth/2;zv.innerHTML!==''||(zv.innerHTML='<div class="mg">'+h+'</div>');zv.firstChild.style.width=mg.offsetWidth+'px';
-    lens.style.left=(x-R)+'px';lens.style.top=(y-R)+'px';zv.style.transform=`translate(${R-7-x*Z}px,${R-7-y*Z}px) scale(${Z})`;}
-  function place(nx,ny){x=Math.max(0,Math.min(mg.offsetWidth,nx));y=Math.max(0,Math.min(mg.offsetHeight,ny));sync();}
-  const at=e=>{const b=mz.getBoundingClientRect(),k=(b.width/mz.offsetWidth)||1;return [(e.clientX-b.left)/k,(e.clientY-b.top)/k];};
-  let drag=false,off=[0,0];
-  lens.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;const p=at(e);off=[p[0]-x,p[1]-y];try{lens.setPointerCapture(e.pointerId)}catch(_){}});
-  lens.addEventListener('pointermove',e=>{if(!drag)return;const p=at(e);place(p[0]-off[0],p[1]-off[1]);});
-  const stop=()=>{drag=false};lens.addEventListener('pointerup',stop);lens.addEventListener('pointercancel',stop);
-  mg.addEventListener('click',e=>{const p=at(e);place(p[0],p[1]);});
-  lens.addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(d){e.preventDefault();place(x+d[0],y+d[1]);}});
-  const ro=new ResizeObserver(()=>{if(!x&&!y){x=mg.offsetWidth*.62;y=mg.offsetHeight*.38;}place(x,y);});ro.observe(mg);
+  /* Curved photo reel: every photo, shuffled on each visit, drifting on the inside of a curve. Drag to spin it. */
+  const srcs=["LBS/1.png","LBS/2.png","LBS/3.png","LBS/4.png","LBS/5.png","campaigns/1.png","campaigns/2.png","campaigns/3.png","campaigns/4.png","fellowship/1.png","fellowship/2.png","fellowship/3.png","fellowship/4.png","missions/1.png","missions/2.png","missions/3.png"];
+  for(let i=srcs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[srcs[i],srcs[j]]=[srcs[j],srcs[i]];}
+  const cv=$('cv'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let els=[],step=1,R=1,total=1,off=0,last=0,run=false,drag=null;
+  function build(){
+    const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;
+    const W=Math.max(220,Math.min(680,cw*.4)),H=Math.min(ch*.82,W*1.35);
+    step=W+Math.max(8,W*.05);R=cw/2.2;cv.style.perspective=(R*2)+'px';
+    const reps=Math.max(1,Math.ceil((R*2.8+W)/(srcs.length*step))),list=[].concat(...Array(reps).fill(srcs));
+    cv.innerHTML=list.map(p=>`<i class="cvc" style="background-image:url('${p}');width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px"></i>`).join('');
+    els=[...cv.children];total=list.length*step;draw();
+  }
+  function draw(){
+    els.forEach((el,i)=>{
+      let s=((i*step-off)%total+total)%total;if(s>total/2)s-=total;const a=s/R;
+      if(Math.abs(a)>1.3){el.style.visibility='hidden';return;}
+      el.style.visibility='';el.style.zIndex=Math.round(Math.abs(a)*100);
+      el.style.transform=`translate3d(${R*Math.sin(a)}px,0,${R*(1-Math.cos(a))}px) rotateY(${-a}rad)`;
+    });
+  }
+  function tick(t){if(!run)return;const dt=last?Math.min(50,t-last):0;last=t;if(!drag&&!still)off+=dt*.045;draw();requestAnimationFrame(tick);}
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;last=0;requestAnimationFrame(tick);}else if(!v)run=false;}).observe(cv);
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,o:off};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;off=drag.o-(e.clientX-drag.x);draw();});
+  const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  new ResizeObserver(build).observe(cv);
 }
 pack($('places'),'Our Place',["Dwelling Place","Lobby","3rd Floor","4th Floor","Sara Building"]);
 const list=a=>a.map((t,i)=>`<li><span>${i+1}</span>${t}</li>`).join('');
@@ -530,10 +600,32 @@ $('events').addEventListener('click',e=>{
   [...$('events').children].forEach(x=>{x.classList.remove('on');x.querySelector('.row').setAttribute('aria-pressed','false');});
   if(open){li.classList.add('on');r.setAttribute('aria-pressed','true');}
 });
-$('plats').innerHTML=list(plats);
-$('favEvent').innerHTML='<option value="">Choose an event</option>'+events.concat(["Another gathering"]).map(e=>`<option>${e}</option>`).join('');
+$('plats').innerHTML=plats.map(([t,n],i)=>`<li><span>${i+1}</span>${t}<em class="ct">${n}</em></li>`).join('');
 const lu=(a,pre)=>a.map((n,i)=>`<b>${pre?'<small>Ptr.</small>':''}${n}</b>`).join('');
 $('pastors').innerHTML=lu(["Jebey","Bong","Peter","Khrizzia"],true);
+/* Gallery: [title, [photos]]. Put each photo at the path shown; a colour fills in until it exists.
+   An item with several photos plays them in turn while it is selected. */
+const gal=[["Fellowship",["fellowship/g1.png","fellowship/g2.png","fellowship/g3.png","fellowship/g4.png","fellowship/g5.png","fellowship/g6.png","fellowship/g7.png"]],["Missions",["missions/1.png","missions/2.png","missions/3.png"]],["Campaigns",["campaigns/1.png","campaigns/2.png","campaigns/3.png","campaigns/4.png"]],["Moment",["place/1.jpg"]],["LBS",["LBS/1.png","LBS/2.png","LBS/3.png","LBS/4.png","LBS/5.png"]],["Pastors & Preachers",["pstr-prchr/1.png","pstr-prchr/2.png","pstr-prchr/3.png","pstr-prchr/4.png","pstr-prchr/5.png","pstr-prchr/6.png"]]];
+/* Where the face is in a photo (left% top%), so phones crop around it instead of the middle. */
+const gFocus={"pstr-prchr/1.png":"59% 30%","pstr-prchr/2.png":"49% 22%","pstr-prchr/3.png":"52% 28%","pstr-prchr/4.png":"64% 28%","pstr-prchr/5.png":"65% 28%","pstr-prchr/6.png":"32% 30%"};
+const gv=(p,i)=>`--a:${tones[i%5][0]};--b:${tones[i%5][1]};--img:url('${p}');--pos:${gFocus[p]||'center'}`;
+const nn=i=>String(i+1).padStart(2,'0');
+$('gcards').innerHTML=gal.map(([t,ps],i)=>`<button type="button" class="gc" aria-pressed="false" aria-label="Show ${esc(t)}" style="${gv(ps[0],i)}"><small>${nn(i)}</small><b>${esc(t)}</b></button>`).join('');
+let gk=-1,gp=0,gtm=0;
+function gPhoto(){
+  const bg=$('gbg');bg.setAttribute('style',gv(gal[gk][1][gp],gk));bg.classList.remove('sw');void bg.offsetWidth;bg.classList.add('sw');
+}
+function showG(i){
+  if(i===gk)return;gk=i;gp=0;clearInterval(gtm);
+  gPhoto();
+  gal[i][1].forEach(p=>{new Image().src=p;});
+  if(gal[i][1].length>1)gtm=setInterval(()=>{gp=(gp+1)%gal[gk][1].length;gPhoto();},4000);
+  $('gt').textContent=gal[i][0];
+  [...$('gcards').children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
+}
+$('gcards').addEventListener('click',e=>{const c=e.target.closest('.gc');if(c)showG([...$('gcards').children].indexOf(c));});
+showG(0);
+
 $('tags').innerHTML=[["June","DueNa"],["July","JulHigh"],["August","Augostodo"],["September","TasteAndSeetYembre"],["October","OathToBear"],["November","NewVember"],["December","ThisEmber"]].map(([m,t])=>`<li><small>${m}</small><b><em>#</em>${t}</b></li>`).join('');
 $('preachers').innerHTML=lu(["Ferns","Baron","Paulo","Roove"],false);
 
@@ -582,32 +674,6 @@ window.addEventListener('resize',fitAll);
 try{document.fonts.ready.then(fitAll)}catch(e){}
 fitAll();
 
-/* Shared answers */
-let db=null;
-const cfg={fav:{col:"favorites",wall:$('favWall'),msg:$('favMsg'),row:d=>`<div><b>${esc(d.event)}</b>${esc(d.why)}<br><small>${d.name?'— '+esc(d.name):'— a teammate'}</small></div>`},
-  book:{col:"books",wall:$('bookWall'),msg:$('bookMsg'),row:d=>`<div><b>${esc(d.title)}</b>${esc(d.why)}${d.why?'<br>':''}<small>${d.name?'— '+esc(d.name):'— a teammate'}</small></div>`}};
-const local={fav:[],book:[]};
-function draw(k,rows){const c=cfg[k];c.wall.innerHTML=rows.length?'<p class="msg">What the team shared</p>'+rows.slice(0,3).map(c.row).join(''):'';}
-function watch(k){
-  const c=cfg[k];
-  const tm=setTimeout(()=>{c.msg.textContent='Still loading the team\'s answers…';},10000);
-  try{
-    db.collection(c.col).orderBy('at','desc').limit(30).onSnapshot(s=>{clearTimeout(tm);if(c.msg.textContent.startsWith('Still'))c.msg.textContent='';draw(k,s.docs.map(d=>d.data()));},()=>{clearTimeout(tm);c.msg.textContent='Couldn\'t load the team\'s answers right now.';});
-  }catch(e){clearTimeout(tm);}
-}
-async function save(k,data,form){
-  const c=cfg[k];
-  data.at=Date.now();
-  if(!db){local[k].unshift(data);draw(k,local[k]);c.msg.textContent='Saved here for you. Sign in to share with the team.';form.reset();return;}
-  c.msg.textContent='Sharing…';
-  try{
-    await db.doc(c.col+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)).set(data);
-    c.msg.textContent='Thank you for sharing!';form.reset();
-  }catch(e){c.msg.textContent='Couldn\'t share that. You may only have view access to this page.';}
-}
-$('favForm').addEventListener('submit',e=>{e.preventDefault();save('fav',{event:$('favEvent').value,why:$('favWhy').value.trim(),name:$('favName').value.trim()},e.target);});
-$('bookForm').addEventListener('submit',e=>{e.preventDefault();save('book',{title:$('bookTitle').value.trim(),why:$('bookWhy').value.trim(),name:$('bookName').value.trim()},e.target);});
-try{window.claude?.use?.('db').then(d=>{db=d;if(db){watch('fav');watch('book');}}).catch(()=>{});}catch(e){}
 }
 </script>
 </body>
