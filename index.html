@@ -394,6 +394,55 @@ button,input,select,textarea{font:inherit}
 </div>
 </section>
 
+<!-- Huddle leaders -->
+<style>
+.hud{padding:0}
+.mu{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:none;cursor:ns-resize;background:#0e0b09}
+.mu::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(0,0,0,.6) 100%)}
+.mw{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.mp{position:absolute;box-sizing:border-box}
+.mp.fl{background:repeating-linear-gradient(90deg,#55331c 0 58px,#3f2513 58px 61px)}
+.mp.cl{background:linear-gradient(90deg,#1b1613 0 44%,#f3dfb4 47% 53%,#1b1613 56%)}
+.mp.wl{background:linear-gradient(180deg,#efe6d6 0 74%,#6b1e23 74% 76%,#d9ccb5 76%)}
+.mp.mg{background:radial-gradient(ellipse 45% 55% at 50% 22%,rgba(255,226,170,.55),transparent 70%)}
+.mp.ew{display:grid;place-items:center;text-align:center;background:radial-gradient(70% 60% at 50% 40%,#7a2a2f,#3c1014);color:#f5f1ea;padding:40px}
+.ew b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:84px;line-height:.95}
+.ew span{font-family:"Instrument Serif",serif;font-style:italic;font-size:40px;color:#f0c27a}
+.mp.mf{padding:14px;background:linear-gradient(135deg,#f0d58e,#a87b2f 35%,#f3dc9c 60%,#8a611f);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.mfp{width:100%;height:100%;display:grid;place-items:center;background:var(--img,none) var(--pos,center)/cover no-repeat,radial-gradient(110% 80% at 70% 15%,var(--a),var(--b));font-family:Anton,Impact,sans-serif;font-size:100px;color:rgba(255,255,255,.85)}
+.mfl{position:absolute;left:50%;top:calc(100% + 28px);transform:translateX(-50%);background:#1a1a1a;color:#f0d58e;padding:10px 18px;text-align:center;white-space:nowrap;border-radius:3px}
+.mfl b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;letter-spacing:.02em}
+.mfl small{font-size:13px;font-weight:700;opacity:.8}
+.mhd{position:absolute;left:max(20px,5vw);right:max(20px,5vw);top:clamp(24px,5dvh,48px);z-index:2;pointer-events:none;color:#f5f1ea;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.mhd .hm{font-size:clamp(28px,6vw,52px);max-width:14em}
+.mp.mf{cursor:pointer}
+.mlb button:focus-visible{outline:3px solid #f5f1ea;outline-offset:3px}
+.mlb{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(8,6,5,.94);padding:clamp(16px,4vw,40px);touch-action:none}
+.mlb[hidden]{display:none}
+.mlb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;animation:mlbin .35s cubic-bezier(.16,1,.3,1)}
+@keyframes mlbin{from{opacity:0;transform:scale(.96)}}
+.mlb img{display:block;max-width:min(84vw,900px);max-height:64dvh;object-fit:contain;border:10px solid #c99a45;border-radius:4px;background:#222;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mlb figcaption{text-align:center;color:#f5f1ea}
+.mlb figcaption b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,6vw,48px);line-height:1}
+.mlb figcaption small{display:block;margin-top:6px;color:#f0c27a;font-weight:700;font-size:14px}
+.mlb figcaption i{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:700;opacity:.65}
+.mlb .x,.mlb .pv,.mlb .nx{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid #f5f1ea;background:rgba(0,0,0,.45);color:#f5f1ea;font-size:20px;cursor:pointer}
+.mlb .x{top:16px;right:16px}
+.mlb .pv{left:12px;top:50%;margin-top:-24px}
+.mlb .nx{right:12px;top:50%;margin-top:-24px}
+.mhint{position:absolute;left:50%;bottom:clamp(24px,6dvh,56px);transform:translateX(-50%);z-index:2;pointer-events:none;color:#f5f1ea;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.45);padding:10px 18px;border-radius:99px;transition:opacity .4s;white-space:nowrap}
+.mhint.gone{opacity:0}
+.mbar{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:2;background:rgba(245,241,234,.15);pointer-events:none}
+.mbar i{display:block;height:100%;width:0;background:#f0c27a}
+</style>
+<section class="s hud" style="--bg:#0e0b09;--fg:var(--of);--gl:#d9a441">
+<div class="mu" id="mu" tabindex="0" role="img" aria-label="A gallery hallway with portraits of our huddle leaders. Scroll, swipe or use the arrow keys to walk through it."><div class="mw" id="mw"></div></div>
+<div class="mhd"><h2 class="d hm">Our huddle leaders, <span class="sr">who walked with us.</span></h2></div>
+<div class="mhint" id="mhint">Scroll to walk through ↓</div>
+<div class="mlb" id="mlb" hidden role="dialog" aria-modal="true" aria-label="Huddle leader photo"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous leader">←</button><figure><img id="mlbi" alt=""><figcaption><b id="mlbn"></b><small>Huddle Leader · 2026</small><i id="mlbc"></i></figcaption></figure><button class="nx" type="button" aria-label="Next leader">→</button></div>
+<div class="mbar"><i id="mbar"></i></div>
+</section>
+
 <!-- Monthly hashtags -->
 <style>
 .hx{list-style:none;padding:0;margin:20px 0 0;border-top:1.5px solid rgba(234,223,205,.35)}
@@ -520,9 +569,9 @@ const events=["2026 Peniel Kick-off","Mindanao Donation Drive","Our New Dwelling
 const plats=[["Portal Orders","19,907"],["TikTok Orders","35,255"],["Shopee Orders","39,614"],["Lazada Orders","3,180"],["Website Orders","—"]];
 const tones=[["#e8b4a8","#6b1e23"],["#d9a441","#123c45"],["#e4572e","#6b1e23"],["#2f6f7a","#1a1a1a"],["#f0c27a","#e4572e"]];
 /* Photos for card spots, by card title; cards without one keep their colour and "Photo spot" label. */
-const artPics={"Dwelling Place":"place/dwelling-place.png"};
+const artPics={"Dwelling Place":"place/dwelling-place.png","3rd Floor":"place/3rd-floor.png","4th Floor":"place/4th-floor.png","Sara Building":"place/sara-building.png"};
 const art=(t,i)=>{const p=artPics[t];
-  return `<div class="art" style="--a:${tones[i%5][0]};--b:${tones[i%5][1]}${p?`;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.65)),url('${p}') center/cover no-repeat`:''}"><small>2026 Wrapped</small><div><span>${t}</span>${p?'':'<u>Photo spot</u>'}</div></div>`;};
+  return `<div class="art" style="--a:${tones[i%5][0]};--b:${tones[i%5][1]}${p?`;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.65)),url('${p}') center/cover no-repeat`:''}"><div style="margin-top:auto"><span>${t}</span>${p?'':'<u>Photo spot</u>'}</div></div>`;};
 function pack(el,name,items){
   const n=items.length;let i=0,flipped=false,busy=false;
   el.innerHTML=`<div class="pack"><div class="tp"><div class="sh"></div></div><div class="bd"><div class="sh"></div><small>Spartan BTY · 2026</small><strong>${name}</strong><em>Tap to open</em></div></div>
@@ -550,7 +599,7 @@ function pack(el,name,items){
 }
 {
   /* Curved photo reel: every photo, shuffled on each visit, drifting on the inside of a curve. Drag to spin it. */
-  const srcs=["LBS/1.png","LBS/2.png","LBS/3.png","LBS/4.png","LBS/5.png","campaigns/1.png","campaigns/2.png","campaigns/3.png","campaigns/4.png","fellowship/1.png","fellowship/2.png","fellowship/3.png","fellowship/4.png","missions/1.png","missions/2.png","missions/3.png"];
+  const srcs=["LBS/1.png","LBS/2.png","LBS/3.png","LBS/4.png","LBS/5.png","campaigns/1.png","campaigns/2.png","campaigns/3.png","campaigns/4.png","fellowship/1.png","fellowship/2.png","fellowship/3.png","fellowship/4.png","fellowship/5.png","fellowship/6.png","missions/1.png","missions/2.png","missions/3.png"];
   for(let i=srcs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[srcs[i],srcs[j]]=[srcs[j],srcs[i]];}
   const cv=$('cv'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let els=[],step=1,R=1,total=1,off=0,last=0,run=false,drag=null;
@@ -649,6 +698,110 @@ $('prev').addEventListener('click',()=>go(cur-1));
 $('next').addEventListener('click',()=>go(cur+1));
 $('again').addEventListener('click',()=>go(0));
 paint();
+
+/* Huddle leaders gallery: a 3D hallway. Wheel, swipe or arrow keys walk; on a computer the mouse looks around.
+   [name, photo, face position as 'left% top%'] */
+{
+  const leaders=[["Mia Respiscio-Barboza","huddle/mia.png","60% 35%"],["Jomar Mantes","huddle/1.png","50% 30%"],["Colyn Barboza-Benedicto","huddle/2.png","45% 50%"],["Eloisa Paghangaan","huddle/3.png","48% 45%"],["Zyrix Plaza","huddle/4.png","82% 40%"],["Aubrey Ampong","huddle/5.png","55% 55%"],["Alyra Santarin","huddle/6.png","57% 45%"],["Samantha Suyat","huddle/7.png","100% 30%"],["Ken Dalisay","huddle/ken.png","51% 45%"]];
+  const mu=$('mu'),mw=$('mw'),hint=$('mhint'),bar=$('mbar');
+  const S=200,GAP=560,FIRST=900,touch=matchMedia('(pointer:coarse)').matches;
+  let P=800,start=0,max=1,walk=0,tgt=0,yaw=0,pitch=0,tyaw=0,tpitch=0,parts=[],on=false,built=false;
+  const ini=s=>s.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const plane=(cls,w,h,x,y,z,ry,rx,html='')=>`<div class="mp ${cls}" data-z="${z}" style="width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;transform:translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) rotateX(${rx}deg)">${html}</div>`;
+  function build(){
+    const vw=mu.clientWidth,vh=mu.clientHeight;if(!vw||!vh)return;
+    const f=built?(walk-start)/(max-start||1):0;
+    P=clamp(vw*.8,450,900);mu.style.perspective=P+'px';
+    const W=clamp(vw*1.1,560,1100),H=clamp(vh*.95,560,720);
+    const L=Math.ceil((FIRST+leaders.length*GAP+500)/S)*S;
+    let h='';
+    for(let z=-S/2;z>-L;z-=S)h+=plane('fl',W,S,0,H/2,z,0,90)+plane('cl',W,S,0,-H/2,z,0,90)+plane('wl',S,H,-W/2,0,z,90,0)+plane('wl',S,H,W/2,0,z,-90,0);
+    h+=plane('ew',W,H,0,0,-L,0,0,'<div><b>Thank you</b><span>for leading us to Christlikeness.</span></div>');
+    leaders.forEach(([nm,p,pos],i)=>{
+      const lf=i%2===0,z=-(FIRST+i*GAP),ry=lf?90:-90,t=tones[i%5];
+      h+=plane('mg',760,H,lf?-W/2+2:W/2-2,0,z,ry,0);
+      h+=plane('mf',272,352,lf?-W/2+5:W/2-5,-40,z,ry,0,`<div class="mfp" style="--a:${t[0]};--b:${t[1]}${p?`;--img:url('${p}');--pos:${pos||'center'}`:''}">${p?'':esc(ini(nm))}</div><div class="mfl"><b>${esc(nm)}</b><small>Huddle Leader · 2026</small></div>`);
+    });
+    mw.innerHTML=h;parts=[...mw.children].map(el=>[el,+el.dataset.z]);
+    mw.querySelectorAll('.mf').forEach((el,i)=>{el.dataset.i=i;});
+    halfW=W/2;
+    start=P+100;max=P+L-700;walk=tgt=start+f*(max-start);built=true;draw();
+  }
+  /* The portrait coming up next: the view turns toward it. */
+  let halfW=400;
+  function nearest(){
+    const camZ=P-walk;let near=-1,best=1e9;
+    leaders.forEach((_,i)=>{const d=camZ+(FIRST+i*GAP);if(d>260&&d<1100&&d<best){best=d;near=i;}});
+    return[near,best];
+  }
+  function draw(){
+    mw.style.transform=`translateZ(${P}px) rotateX(${pitch}deg) rotateY(${yaw}deg) translateZ(${-P}px) translateZ(${walk}px)`;
+    for(const[el,z]of parts){const hide=z+walk>P-130;if(el._h!==hide){el._h=hide;el.style.visibility=hide?'hidden':'';}}
+    const pr=(walk-start)/(max-start);
+    bar.style.width=(pr*100)+'%';
+    hint.textContent=pr>.97?(touch?'Keep swiping ↑':'Keep scrolling ↓'):(touch?'Swipe up to walk through':'Scroll to walk through ↓');
+    hint.classList.toggle('gone',pr>.04&&pr<.97);
+  }
+  function tick(){
+    if(!on)return;
+    walk+=(tgt-walk)*.12;
+    const[near,dist]=nearest();
+    const auto=near<0?0:(near%2===0?-1:1)*Math.min(36,Math.atan2(halfW,dist)*57.3*.8);
+    yaw+=(tyaw+auto-yaw)*.07;pitch+=(tpitch-pitch)*.1;
+    draw();requestAnimationFrame(tick);
+  }
+  /* Full-screen view of one leader, with previous / next */
+  const lb=$('mlb'),lbI=$('mlbi'),lbN=$('mlbn'),lbC=$('mlbc');let li=0;
+  function openLb(i){
+    li=(i+leaders.length)%leaders.length;const[nm,p]=leaders[li];
+    lbI.hidden=!p;if(p)lbI.src=p;lbI.alt='Photo of '+nm;lbN.textContent=nm;lbC.textContent=(li+1)+' / '+leaders.length;
+    if(lb.hidden){lb.hidden=false;lb.querySelector('.x').focus();}
+    else{const fg=lb.querySelector('figure');fg.style.animation='none';void fg.offsetWidth;fg.style.animation='';}
+  }
+  function closeLb(){lb.hidden=true;mu.focus({preventScroll:true});}
+  mw.addEventListener('click',e=>{const f=e.target.closest('.mf');if(f)openLb(+f.dataset.i);});
+  lb.querySelector('.x').addEventListener('click',closeLb);
+  lb.querySelector('.pv').addEventListener('click',()=>openLb(li-1));
+  lb.querySelector('.nx').addEventListener('click',()=>openLb(li+1));
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+  lb.addEventListener('keydown',e=>{
+    const k={Escape:0,ArrowLeft:-1,ArrowRight:1}[e.key];if(k===undefined)return;
+    e.preventDefault();e.stopPropagation();if(k===0)closeLb();else openLb(li+k);
+  });
+  lb.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+  let sx=null;
+  lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)openLb(li+(dx<0?1:-1));});
+  const atEnd=d=>(d>0&&tgt>=max-1)||(d<0&&tgt<=start+1);
+  mu.addEventListener('wheel',e=>{
+    const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?800:1);
+    if(atEnd(d))return;
+    e.preventDefault();tgt=clamp(tgt+d*1.5,start,max);
+  },{passive:false});
+  let ty=null,handed=false;
+  mu.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;handed=false;},{passive:true});
+  mu.addEventListener('touchmove',e=>{
+    if(ty===null)return;
+    const y=e.touches[0].clientY,d=(ty-y)*2.4;ty=y;e.preventDefault();
+    if(atEnd(d)){if(!handed&&Math.abs(d)>6){handed=true;go(cur+(d>0?1:-1));}return;}
+    tgt=clamp(tgt+d,start,max);
+  },{passive:false});
+  mu.addEventListener('keydown',e=>{
+    const d={ArrowDown:300,ArrowUp:-300,s:300,w:-300,PageDown:700,PageUp:-700}[e.key];
+    if(d===undefined)return;
+    if(atEnd(d)){e.preventDefault();go(cur+(d>0?1:-1));return;}
+    e.preventDefault();e.stopPropagation();tgt=clamp(tgt+d,start,max);
+  });
+  mu.addEventListener('mousemove',e=>{
+    const b=mu.getBoundingClientRect();
+    tyaw=((e.clientX-b.left)/b.width-.5)*36;tpitch=(.5-(e.clientY-b.top)/b.height)*14;
+  });
+  mu.addEventListener('mouseleave',()=>{tyaw=0;tpitch=0;});
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(tick);}else if(!v)on=false;}).observe(mu);
+  new ResizeObserver(build).observe(mu);
+}
 
 /* Logo: try common file names, hide if none is found */
 document.querySelectorAll('img.logo,img.bkl').forEach(img=>{
