@@ -828,6 +828,10 @@ fitAll();
 
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js");navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage("warm"));});</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js");navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage("warm"));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();});
+// Offline checker: open the site with #check at the end of the link.
+if(location.hash==="#check")addEventListener("load",async()=>{const o=[],sw=navigator.serviceWorker;o.push("Browser: "+navigator.userAgent);o.push("Offline support: "+(sw?"yes":"NO"));if(sw){const r=await sw.getRegistration();o.push("Offline script: "+(r?(r.active?r.active.state:r.installing?"installing":"waiting"):"NOT registered"));o.push("Page using saved copy: "+(sw.controller?"yes":"NO"));}if(window.caches){const ks=await caches.keys();for(const k of ks)o.push("Saved ("+k+"): "+(await (await caches.open(k)).keys()).length+" of 57 files");if(!ks.length)o.push("Saved files: NONE");}else o.push("Storage: NOT available");if(navigator.storage&&navigator.storage.persisted)o.push("Kept permanently: "+(await navigator.storage.persisted()?"yes":"no"));const d=document.createElement("pre");d.textContent=o.join("\n");d.style.cssText="position:fixed;inset:auto 8px 8px 8px;z-index:99999;background:#fff;color:#000;font:13px/1.4 monospace;padding:12px;border-radius:8px;white-space:pre-wrap;max-height:60vh;overflow:auto;box-shadow:0 4px 20px #0008";document.body.appendChild(d);});
+</script>
 </body>
 </html>
