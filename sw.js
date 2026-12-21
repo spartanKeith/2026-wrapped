@@ -1,0 +1,97 @@
+// Saves the site on the phone so it opens without internet.
+// Change VERSION whenever files change, so phones fetch the new copies.
+const VERSION = "wrapped-v1";
+const CORE = [
+  "./",
+  "fonts/anton-1.woff2",
+  "fonts/anton-2.woff2",
+  "fonts/fonts.css",
+  "fonts/instrumentserif-3.woff2",
+  "fonts/instrumentserif-4.woff2",
+  "fonts/instrumentserif-5.woff2",
+  "fonts/instrumentserif-6.woff2",
+  "fonts/intertight-7.woff2",
+  "fonts/intertight-8.woff2",
+  "index.html",
+];
+const MEDIA = [
+  "LBS/1.png",
+  "LBS/2.png",
+  "LBS/3.png",
+  "LBS/4.png",
+  "LBS/5.png",
+  "campaigns/1.png",
+  "campaigns/2.png",
+  "campaigns/3.png",
+  "campaigns/4.png",
+  "fellowship/1.png",
+  "fellowship/2.png",
+  "fellowship/3.png",
+  "fellowship/4.png",
+  "fellowship/5.png",
+  "fellowship/6.png",
+  "fellowship/g1.png",
+  "fellowship/g2.png",
+  "fellowship/g3.png",
+  "fellowship/g4.png",
+  "fellowship/g5.png",
+  "fellowship/g6.png",
+  "fellowship/g7.png",
+  "huddle/1.png",
+  "huddle/2.png",
+  "huddle/3.png",
+  "huddle/4.png",
+  "huddle/5.png",
+  "huddle/6.png",
+  "huddle/7.png",
+  "huddle/ken.png",
+  "huddle/mia.png",
+  "logo/logo-black.png",
+  "logo/logo-pink.png",
+  "logo/logo-white.png",
+  "missions/1.png",
+  "missions/2.png",
+  "missions/3.png",
+  "place/3rd-floor.png",
+  "place/4th-floor.png",
+  "place/dwelling-place.png",
+  "place/sara-building.png",
+  "pstr-prchr/1.png",
+  "pstr-prchr/2.png",
+  "pstr-prchr/3.png",
+  "pstr-prchr/4.png",
+  "pstr-prchr/5.png",
+  "pstr-prchr/6.png",
+];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(VERSION).then(async c => {
+    await c.addAll(CORE);
+    await Promise.allSettled(MEDIA.map(u => c.add(u)));
+  }).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", e => {
+  const r = e.request;
+  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  if (r.mode === "navigate") {
+    // Page: try the internet first for the newest version, else the saved copy.
+    e.respondWith(fetch(r).then(res => {
+      const copy = res.clone();
+      caches.open(VERSION).then(c => c.put("./", copy));
+      return res;
+    }).catch(() => caches.match("./").then(m => m || caches.match("index.html"))));
+    return;
+  }
+  // Photos and fonts: use the saved copy, else download and save it.
+  e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(r, copy)); }
+    return res;
+  })));
+});
