@@ -1,6 +1,6 @@
 // Saves the site on the phone so it opens without internet.
 // Change VERSION whenever files change, so phones fetch the new copies.
-const VERSION = "wrapped-v1";
+const VERSION = "wrapped-v2";
 const CORE = [
   "./",
   "fonts/anton-1.woff2",
@@ -12,7 +12,6 @@ const CORE = [
   "fonts/instrumentserif-6.woff2",
   "fonts/intertight-7.woff2",
   "fonts/intertight-8.woff2",
-  "index.html",
 ];
 const MEDIA = [
   "LBS/1.png",
@@ -64,17 +63,28 @@ const MEDIA = [
   "pstr-prchr/6.png",
 ];
 
+// Turn on as soon as the page and fonts are saved (small and quick),
+// so the site opens offline even before every photo is saved.
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(async c => {
-    await c.addAll(CORE);
-    await Promise.allSettled(MEDIA.map(u => c.add(u)));
-  }).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
+});
+
+// The page asks for this on every visit: save any photos not saved yet,
+// so an interrupted download continues next time.
+self.addEventListener("message", e => {
+  if (e.data !== "warm") return;
+  e.waitUntil(caches.open(VERSION).then(async c => {
+    for (const u of MEDIA) {
+      if (await c.match(u)) continue;
+      try { await c.add(u); } catch (_) {}
+    }
+  }));
 });
 
 self.addEventListener("fetch", e => {
@@ -86,7 +96,7 @@ self.addEventListener("fetch", e => {
       const copy = res.clone();
       caches.open(VERSION).then(c => c.put("./", copy));
       return res;
-    }).catch(() => caches.match("./").then(m => m || caches.match("index.html"))));
+    }).catch(() => caches.match("./")));
     return;
   }
   // Photos and fonts: use the saved copy, else download and save it.

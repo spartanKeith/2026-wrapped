@@ -828,6 +828,6 @@ fitAll();
 
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js");navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage("warm"));});</script>
 </body>
 </html>
